@@ -6,7 +6,7 @@ on:
 
 jobs:
   scan:
-    runs-on: ubuntu-18.04
+    runs-on: ubuntu-22.04
     if: ${{ github.repository_owner == 'openresty' }}
     env:
       COVERITY_SCAN_PROJECT_NAME: 'drizzle-nginx-module'
