@@ -1,16 +1,20 @@
 # vi:ft=
 
-use lib 'lib';
+use lib 'lib', 't/lib';
 use Test::Nginx::Socket;
+use DrizzleTest qw(connect_timeout_peer);
 
 #repeat_each(2);
 repeat_each(1);
 
 plan tests => repeat_each() * blocks() * 2;
 
-our $http_config = <<'_EOC_';
+# Keep both sockets open until the tests finish.
+my ($port, $listener, $client) = connect_timeout_peer();
+
+our $http_config = <<"_EOC_";
     upstream foo {
-        drizzle_server www.taobao.com:1234;
+        drizzle_server 127.0.0.1:$port;
     }
 _EOC_
 
