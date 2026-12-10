@@ -48,6 +48,7 @@ jobs:
           mkdir -p download-cache
           export LUAJIT_PREFIX=/opt/luajit21
           export LUAJIT_LIB=$LUAJIT_PREFIX/lib
+          export LD_LIBRARY_PATH="${LUAJIT_LIB}${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           export LIBDRIZZLE_PREFIX=/opt/drizzle
           export LIBDRIZZLE_INC=$LIBDRIZZLE_PREFIX/include/libdrizzle-1.0
           export LIBDRIZZLE_LIB=$LIBDRIZZLE_PREFIX/lib
